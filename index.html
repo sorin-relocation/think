@@ -350,7 +350,7 @@ const token=getTokenFromLiffUrl();if(!/^[0-9a-f-]{36}$/i.test(token)){root.textC
           const floorParts=raw.split('　｜　');
           const addressText=floorParts[0]||'';
           const floorText=floorParts[1]||'';
-          const m=addressText.match(/^(.*?(?:\d+丁目\s*)?\d+(?:-\d+)+)\s+(.+)$/);
+          const m=addressText.match(/^(.*?\d+(?:丁目)?(?:[-－−ー番地号]\s*\d+)*(?:番地?|番|号)?)\s+(.+)$/);
           row.classList.add('address-row');
           const main=document.createElement('div');
           main.className='address-main';
