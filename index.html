@@ -228,9 +228,9 @@ const token=getTokenFromLiffUrl();if(!/^[0-9a-f-]{36}$/i.test(token)){root.textC
             }
             if((category==='距離料金'||category==='調整額') && !amount){
               for(let i=contentParts.length-1;i>=0;i--){
-                const extractedAmount=contentParts[i].match(/(?:[：:]\s*|[\s　]+|^)(-?[\d,]+円)\s*$/);
+                const extractedAmount=contentParts[i].match(/(?:[：:]\s*|[\s　]+|^)([+-]?\s*[\d,]+)(?:\s*円)?\s*$/);
                 if(extractedAmount){
-                  amount=extractedAmount[1];
+                  amount=extractedAmount[1].replace(/\s+/g,'')+'円';
                   contentParts[i]=contentParts[i].slice(0,extractedAmount.index).trim();
                   break;
                 }
