@@ -239,7 +239,7 @@ const token=getTokenFromLiffUrl();if(!/^[0-9a-f-]{36}$/i.test(token)){root.textC
             if(category==='距離料金'){
               for(let i=0;i<contentParts.length;i++){
                 if(contentParts[i].includes('暫定')) distanceProvisional=true;
-                contentParts[i]=contentParts[i].replace(/暫定/g,'').replace(/[：:]\s*$/,'').trim();
+                contentParts[i]=contentParts[i].replace(/暫定(?:料金)?/g,'').replace(/[：:]\s*$/,'').trim();
               }
             }
             // 荷物料金の内容欄から組み立て表記を除去。金額欄・他項目の金額には触れない。
