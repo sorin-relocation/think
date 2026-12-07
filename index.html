@@ -329,6 +329,7 @@ const token=getTokenFromLiffUrl();if(!/^[0-9a-f-]{36}$/i.test(token)){root.textC
             }else{
               contentCell.textContent=contentParts.filter(Boolean).join('\n');
             }
+            amount=amount.replace(/[−－]/g,'-').replace(/＋/g,'+');
             const amountCell=document.createElement('td');
             if((category==='距離料金'||category==='調整額') && amountProvisional){
               const provisionalLabel=document.createElement('div');
